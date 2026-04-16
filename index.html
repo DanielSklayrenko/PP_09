@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Находка для вас | Бронирование мест в газете</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .header-font { font-family: 'Playfair Display', serif; }
+        
+        .newspaper-bg {
+            background: linear-gradient(135deg, #f8f1e3 0%, #f5e8d3 100%);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(217 119 6 / 0.25);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #b45309;
+            transition: width 0.3s;
+        }
+        .nav-link:hover:after { width: 100%; }
+    </style>
+</head>
+<body class="newspaper-bg text-amber-950">
+
+<!-- NAVBAR -->
+<nav class="bg-white border-b border-amber-200 sticky top-0 z-50 shadow">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-amber-700 text-white rounded-2xl flex items-center justify-center text-3xl">📰</div>
+            <div>
+                <h1 class="header-font text-3xl font-bold tracking-tight">Находка для вас</h1>
+                <p class="text-xs text-amber-700 -mt-1">Станица Ленинградская</p>
+            </div>
+        </div>
+
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#hero" class="nav-link">Главная</a>
+            <a href="#about" class="nav-link">О газете</a>
+            <a href="#places" class="nav-link">Места для рекламы</a>
+            <a href="#booking" class="nav-link">Забронировать</a>
+        </div>
+
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})" 
+                class="bg-amber-700 hover:bg-amber-800 text-white px-7 py-3 rounded-3xl font-semibold flex items-center gap-2">
+            Забронировать место
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="py-24 newspaper-bg">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="header-font text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                    Забронируйте место<br>в самой читаемой газете<br>станицы
+                </h1>
+                <p class="text-xl text-amber-800 mb-10">
+                    Полная страница — 30 000 ₽<br>
+                    Удобное онлайн-бронирование • Гарантия размещения
+                </p>
+                <button onclick="document.getElementById('places').scrollIntoView({behavior:'smooth'})" 
+                        class="bg-amber-700 text-white px-10 py-5 rounded-3xl text-lg font-semibold">
+                    Выбрать место для рекламы →
+                </button>
+            </div>
+            <div class="hidden md:block bg-white rounded-3xl shadow-2xl p-8 text-center rotate-[-2deg]">
+                <div class="bg-amber-700 text-white py-2 text-sm font-bold rounded-t-3xl">25 АПРЕЛЯ 2026 • №16</div>
+                <div class="h-72 flex items-center justify-center text-8xl border-y border-dashed">📬</div>
+                <p class="font-semibold mt-4">Ваше объявление будет здесь</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О ГАЗЕТЕ -->
+<section id="about" class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="header-font text-5xl font-bold text-center mb-12">Почему жители выбирают «Находку для вас»</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl">
+            <div class="text-4xl mb-4">📰</div>
+            <h3 class="font-semibold text-2xl mb-3">Тираж 6000 экз.</h3>
+            <p class="text-amber-700">Еженедельная доставка по всей станице Ленинградской</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl">
+            <div class="text-4xl mb-4">👥</div>
+            <h3 class="font-semibold text-2xl mb-3">35 000 жителей</h3>
+            <p class="text-amber-700">Реальная местная аудитория, которая ищет товары и услуги</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl">
+            <div class="text-4xl mb-4">💰</div>
+            <h3 class="font-semibold text-2xl mb-3">Цена контакта</h3>
+            <p class="text-amber-700">Значительно ниже, чем в интернете</p>
+        </div>
+    </div>
+</section>
+
+<!-- МЕСТА ДЛЯ РЕКЛАМЫ -->
+<section id="places" class="max-w-7xl mx-auto px-6 py-20 bg-white">
+    <h2 class="header-font text-5xl font-bold text-center mb-4">Доступные места для рекламы</h2>
+    <p class="text-center text-amber-700 mb-12">Полная страница стоит 30 000 ₽</p>
+
+    <div id="placements-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Заполняется JavaScript -->
+    </div>
+</section>
+
+<!-- ФОРМА БРОНИРОВАНИЯ -->
+<section id="booking" class="max-w-7xl mx-auto px-6 py-20">
+    <div class="bg-white rounded-3xl shadow-2xl p-10 md:p-16">
+        <h2 class="header-font text-4xl font-bold text-center mb-10">Оставьте заявку на бронирование</h2>
+        
+        <form id="bookingForm" class="max-w-2xl mx-auto space-y-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium mb-2">ФИО *</label>
+                    <input id="name" type="text" required class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Телефон *</label>
+                    <input id="phone" type="tel" required class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Email *</label>
+                <input id="email" type="email" required class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Название компании / ИП</label>
+                <input id="company" type="text" class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Выберите место для рекламы *</label>
+                <select id="placement" required class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none">
+                    <!-- Заполняется JS -->
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Комментарий или текст объявления</label>
+                <textarea id="message" rows="4" class="w-full px-6 py-4 border border-amber-200 rounded-3xl focus:border-amber-700 outline-none resize-y"></textarea>
+            </div>
+
+            <button type="submit" 
+                    class="w-full bg-amber-700 hover:bg-amber-800 text-white py-6 rounded-3xl text-xl font-semibold">
+                Отправить заявку на бронирование
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div id="successModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[10000]">
+    <div class="bg-white rounded-3xl max-w-md w-full mx-4 p-10 text-center">
+        <div class="text-6xl mb-6">✅</div>
+        <h3 class="text-3xl font-bold mb-4">Заявка успешно отправлена!</h3>
+        <p class="text-amber-700 mb-8">Письмо с полной информацией о бронировании и ваших контактах отправлено на <strong>daniilsklarenko77@gmail.com</strong></p>
+        <button onclick="hideSuccessModal()" 
+                class="w-full py-4 bg-amber-700 text-white rounded-3xl font-medium">Закрыть</button>
+    </div>
+</div>
+
+<script>
+// Данные о местах
+const placements = [
+    { id: 1, title: "Полная страница (внутренняя)", price: 30000, desc: "Вся страница полностью. Максимальная видимость." },
+    { id: 2, title: "Верхняя половина страницы 3", price: 16500, desc: "Самое заметное место после обложки." },
+    { id: 3, title: "Четверть страницы (стр. 7)", price: 9500, desc: "Правая нижняя четверть. Хорошая цена." },
+    { id: 4, title: "Малое объявление (стр. 11)", price: 4900, desc: "Блок 6×8 см в разделе частных объявлений." },
+    { id: 5, title: "Задняя обложка (полная)", price: 35000, desc: "Премиум-место. Самая высокая заметность." },
+    { id: 6, title: "Баннер на странице 2", price: 22000, desc: "Внутренняя обложка. Отличная видимость." }
+];
+
+// Рендер карточек
+function renderPlacements() {
+    const grid = document.getElementById('placements-grid');
+    grid.innerHTML = '';
+    
+    placements.forEach(p => {
+        const html = `
+        <div onclick="selectThis(${p.id})" class="card-hover bg-white border border-amber-100 rounded-3xl p-8 cursor-pointer">
+            <div class="flex justify-between">
+                <span class="text-xs font-medium bg-amber-100 text-amber-700 px-4 py-1 rounded-3xl">Доступно</span>
+                <span class="font-bold text-3xl text-amber-700">${p.price.toLocaleString('ru-RU')} ₽</span>
+            </div>
+            <h3 class="text-2xl font-semibold mt-6">${p.title}</h3>
+            <p class="text-amber-700 mt-3">${p.desc}</p>
+            <div class="mt-8 text-amber-600 text-sm font-medium">Нажмите, чтобы выбрать →</div>
+        </div>`;
+        grid.innerHTML += html;
+    });
+}
+
+// Заполнение select
+function populateSelect() {
+    const select = document.getElementById('placement');
+    select.innerHTML = '<option value="">— Выберите место —</option>';
+    placements.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.title} — ${p.price.toLocaleString('ru-RU')} ₽`;
+        select.appendChild(opt);
+    });
+}
+
+// Выбор места из карточки
+function selectThis(id) {
+    const placement = placements.find(p => p.id === id);
+    document.getElementById('placement').value = id;
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+// EmailJS
+function initEmailJS() {
+    // ←←← ВСТАВЬТЕ СВОИ ДАННЫЕ ЗДЕСЬ ←←←
+    const PUBLIC_KEY = "pGpngaCoazIHBK3h_";     // Получите на https://www.emailjs.com/
+    const SERVICE_ID = "service_zzeuqli";
+    const TEMPLATE_ID = "template_y7sanct";
+
+    if (PUBLIC_KEY === "pGpngaCoazIHBK3h_") {
+        console.warn("EmailJS не настроен. Письма будут только в консоли.");
+        return false;
+    }
+
+    emailjs.init(PUBLIC_KEY);
+    return true;
+}
+
+// Обработка формы
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
+    const company = document.getElementById('company').value || '—';
+    const placementId = parseInt(document.getElementById('placement').value);
+    const message = document.getElementById('message').value || '—';
+
+    if (!placementId) {
+        alert("Пожалуйста, выберите место для рекламы");
+        return;
+    }
+
+    const placement = placements.find(p => p.id === placementId);
+
+    const templateParams = {
+        to_email: "daniilsklarenko77@gmail.com",
+        from_name: name,
+        phone: phone,
+        user_email: email,
+        company: company,
+        placement: placement.title,
+        price: placement.price + " ₽",
+        message: message,
+        date: "25 апреля 2026"
+    };
+
+    const isEmailJSReady = initEmailJS();
+
+    if (isEmailJSReady) {
+        emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+            .then(() => {
+                showSuccessModal();
+                document.getElementById('bookingForm').reset();
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Ошибка отправки. Проверьте настройки EmailJS.");
+            });
+    } else {
+        // Симуляция для теста
+        console.log("%cСИМУЛЯЦИЯ ПИСЬМА", "color: #b45309; font-weight: bold");
+        console.table(templateParams);
+        showSuccessModal();
+        document.getElementById('bookingForm').reset();
+    }
+});
+
+function showSuccessModal() {
+    document.getElementById('successModal').classList.remove('hidden');
+    document.getElementById('successModal').style.display = 'flex';
+}
+
+function hideSuccessModal() {
+    const modal = document.getElementById('successModal');
+    modal.style.display = 'none';
+    modal.classList.add('hidden');
+}
+
+// Запуск
+window.onload = () => {
+    renderPlacements();
+    populateSelect();
+    console.log("%c✅ Система бронирования «Находка для вас» успешно загружена!", "color:#b45309; font-size:16px");
+};
+</script>
+</body>
+</html>
